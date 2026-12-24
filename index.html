@@ -3,250 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVA DAILY — مختارات يومية بمعايير عالمية</title>
+  <title>NOVA DAILY — كل ما يحتاجه البيت بذوق واحد</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- مكتبات حركة خفيفة واحترافية -->
   <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <style>
     :root {
-      --paper: #f3f1ec;
-      --surface: #ffffff;
-      --ink: #111318;
-      --muted: #555b66;
-      --cobalt: #1d5fd6;
-      --cobalt-dark: #1447a6;
-      --line: rgba(17, 19, 24, 0.12);
-      --accent: #ff9900;
+      --bg: #f6f3ed;
+      --card: #ffffff;
+      --ink: #1d2220;
+      --muted: #5d6460;
+      --sage: #3d5a4c;      /* أخضر مريمي مريح للعين */
+      --sand: #e7e1d6;
+      --line: rgba(29, 34, 32, 0.11);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--paper);
+      background: var(--bg);
       color: var(--ink);
       font-family: 'Cairo', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* شريط علوي بنمط مجلة عالمية */
+    /* شريط علوي هادئ */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 16px 5%;
-      background: rgba(243, 241, 236, 0.88);
-      backdrop-filter: blur(14px);
+      align-items: center;
+      padding: 16px 6%;
+      background: rgba(246, 243, 237, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
       font-size: 1.15rem;
-      color: var(--ink);
-      text-decoration: none;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
+    .nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.95rem; }
+    .nav a { color: var(--ink); text-decoration: none; opacity: 0.8; }
+    .nav a:hover { color: var(--sage); opacity: 1; }
 
-    .nav-links a {
-      color: var(--ink);
-      text-decoration: none;
-      opacity: 0.8;
-      transition: opacity 0.2s;
-    }
-
-    .nav-links a:hover { opacity: 1; color: var(--cobalt); }
-
-    /* Hero افتتاحي بمشهد سينمائي */
+    /* Hero جامع لكل احتياجات البيت */
     .hero {
+      max-width: 1340px;
+      margin: 28px auto 0;
+      padding: 0 4%;
+    }
+
+    .hero-frame {
       position: relative;
-      min-height: 86vh;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: stretch;
-      background: var(--cobalt);
-      color: #fff;
+      border-radius: 28px;
       overflow: hidden;
-    }
-
-    .hero-copy {
-      padding: 72px 6%;
+      min-height: 76vh;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 24px;
+      align-items: flex-end;
+      box-shadow: 0 24px 60px rgba(29, 34, 32, 0.12);
+    }
+
+    .hero-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      will-change: transform;
+    }
+
+    .hero-scrim {
+      position: relative;
       z-index: 2;
+      width: 100%;
+      padding: 56px 5%;
+      background: linear-gradient(to top, rgba(20, 25, 23, 0.88) 0%, rgba(20, 25, 23, 0.45) 58%, transparent 100%);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
     }
 
-    .eyebrow {
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-      line-height: 1.08;
+    .hero-title {
+      max-width: 22ch;
+      font-size: clamp(2.1rem, 4.8vw, 3.9rem);
+      line-height: 1.12;
       font-weight: 900;
     }
 
-    .hero p {
-      font-size: 1.15rem;
-      line-height: 1.8;
+    .hero-sub {
+      margin-top: 12px;
       max-width: 52ch;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.05rem;
+      line-height: 1.75;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .btn-primary {
-      background: #fff;
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
       color: var(--ink);
-      padding: 14px 28px;
+      padding: 14px 26px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 800;
       transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .btn-primary:hover { transform: translateY(-2px); background: var(--paper); }
+    .hero-cta:hover { transform: translateY(-2px); background: #fff; }
 
-    .btn-ghost {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #fff;
-      padding: 14px 24px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
+    /* سكشن المربعات المعبرة (Bento Categories) */
+    .section {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 84px 4% 20px;
     }
 
-    .hero-visual {
-      position: relative;
-      overflow: hidden;
-      min-height: 420px;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
     }
 
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.08);
-      will-change: transform;
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.2;
     }
 
-    /* سكاشن القصة البصرية (Scrollytelling Chapters) */
-    .chapter {
+    .section-head p { color: var(--muted); font-size: 1rem; }
+
+    .bento-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 72vh;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
     }
 
-    .chapter.flip .chapter-media { order: -1; }
-
-    .chapter-media {
-      position: relative;
+    .tile {
+      grid-column: span 6;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
       overflow: hidden;
-      background: #181b20;
-    }
-
-    .chapter-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .chapter:hover .chapter-media img { transform: scale(1.04); }
-
-    .chapter-content {
-      padding: 64px 7%;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      background: var(--paper);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
-    .chapter-num {
-      font-size: 0.9rem;
+    .tile.wide { grid-column: span 12; }
+
+    .tile:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 45px rgba(29, 34, 32, 0.08);
+    }
+
+    .tile-media {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .tile.wide .tile-media { height: 350px; }
+
+    .tile-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .tile:hover .tile-media img { transform: scale(1.05); }
+
+    .tile-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(246, 243, 237, 0.92);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 800;
-      color: var(--cobalt);
+      backdrop-filter: blur(6px);
     }
 
-    .chapter-content h2 {
-      font-size: clamp(1.9rem, 3.4vw, 3rem);
-      line-height: 1.15;
-      font-weight: 900;
+    .tile-caption {
+      padding: 20px 24px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
-    .chapter-content p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.85;
-      max-width: 48ch;
-    }
+    .tile-caption h3 { font-size: 1.28rem; font-weight: 900; }
+    .tile-caption span { color: var(--sage); font-weight: 800; font-size: 0.92rem; white-space: nowrap; }
 
     /* كتالوج المنتجات والفلاتر */
     .catalog {
-      padding: 90px 5%;
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
+      padding: 78px 4% 96px;
     }
 
-    .catalog-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: end;
-      gap: 24px;
-      margin-bottom: 42px;
-    }
-
-    .catalog-head h2 {
-      font-size: clamp(2rem, 3.5vw, 2.9rem);
-      font-weight: 900;
-      line-height: 1.15;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .filter-btn {
       padding: 10px 20px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--card);
       color: var(--ink);
       font-family: inherit;
       font-weight: 700;
@@ -256,69 +246,42 @@
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--cobalt);
+      background: var(--sage);
       color: #fff;
-      border-color: var(--cobalt);
+      border-color: var(--sage);
     }
 
     .grid {
+      margin-top: 30px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(17, 19, 24, 0.08);
-    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(29, 34, 32, 0.07); }
 
-    .card-thumb {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #eceae4;
-    }
+    .card-thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .card:hover .card-thumb img { transform: scale(1.04); }
 
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .card:hover .card-thumb img { transform: scale(1.05); }
-
-    .card-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--cobalt);
-    }
-
-    .card-title { font-size: 1.15rem; font-weight: 800; }
-    .card-note { font-size: 0.94rem; color: var(--muted); flex: 1; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: 0.78rem; font-weight: 800; color: var(--sage); }
+    .card-title { font-size: 1.12rem; font-weight: 800; }
+    .card-note { font-size: 0.92rem; color: var(--muted); flex: 1; }
 
     .buy-link {
       margin-top: 10px;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
+      text-align: center;
       padding: 12px 16px;
       border-radius: 12px;
       background: var(--ink);
@@ -328,21 +291,20 @@
       transition: background 0.2s ease;
     }
 
-    .buy-link:hover { background: var(--cobalt); }
+    .buy-link:hover { background: var(--sage); }
 
     footer {
       background: var(--ink);
       color: rgba(255, 255, 255, 0.78);
-      padding: 48px 5%;
+      padding: 46px 5%;
       text-align: center;
       font-size: 0.92rem;
       line-height: 1.9;
     }
 
-    @media (max-width: 900px) {
-      .hero, .chapter { grid-template-columns: 1fr; }
-      .chapter.flip .chapter-media { order: 0; }
-      .nav-links { gap: 14px; font-size: 0.85rem; }
+    @media (max-width: 860px) {
+      .tile, .tile.wide { grid-column: span 12; }
+      .hero-frame { min-height: 64vh; }
     }
   </style>
 </head>
@@ -350,109 +312,159 @@
 
   <header class="topbar">
     <a class="brand" href="#">NOVA DAILY</a>
-    <nav class="nav-links">
-      <a href="#story">الفكرة</a>
+    <nav class="nav">
+      <a href="#spaces">الأركان</a>
       <a href="#catalog">المختارات</a>
       <a href="#disclosure">الشفافية</a>
     </nav>
   </header>
 
+  <!-- صورة افتتاحية تجمع كل احتياجات البيت -->
   <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">CURATED AMAZON EDIT</span>
-      <h1 class="gsap-hero">الاختيار الصح يبان من أول نظرة.</h1>
-      <p class="gsap-hero">
-        بنفلتر آلاف المنتجات اليومية ونسيب بس الحاجات اللي بتعيش، تقييماتها ثابتة، وسعرها منطقي مقابل قيمتها.
-      </p>
-      <div class="hero-actions gsap-hero">
-        <a class="btn-primary" href="#catalog">تصفح المختارات</a>
-        <a class="btn-ghost" href="#story">شوف معاييرنا</a>
-      </div>
-    </div>
-    <div class="hero-visual">
+    <div class="hero-frame">
       <img
-        class="parallax-img"
-        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80"
-        alt="تصميم منتج بإضاءة تحريرية"
+        class="parallax-hero"
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
+        alt="منزل عصري متكامل يجمع كل تفاصيل الحياة اليومية"
       />
+      <div class="hero-scrim">
+        <div>
+          <h1 class="hero-anim">بيت واحد.. كل تفاصيل يومك في مكانها.</h1>
+          <p class="hero-anim">
+            من لحظة التحضير والنظافة، لحد روتين العناية والقطع اللي بتكمل إطلالتك — مختارات عملية من أمازون بذوق هادئ.
+          </p>
+        </div>
+        <a class="hero-cta hero-anim" href="#spaces">استكشف الأركان</a>
+      </div>
     </div>
   </section>
 
-  <div id="story">
-    <section class="chapter">
-      <div class="chapter-media">
-        <img
-          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1400&q=80"
-          alt="تنظيم المطبخ والمنزل اليومي"
-        />
-      </div>
-      <div class="chapter-content gsap-reveal">
-        <span class="chapter-num">01 / المنزل والأساسيات</span>
-        <h2>أدوات تشتغل كل يوم من غير ما تزهقك.</h2>
-        <p>
-          البيت مش محتاج كراكيب؛ محتاج قطع عملية بتختصر وقت التحضير والتنظيف وتفضل بنفس الكفاءة بعد شهور.
-        </p>
-      </div>
-    </section>
-
-    <section class="chapter flip">
-      <div class="chapter-media">
-        <img
-          src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=80"
-          alt="عناية شخصية ومنتجات تجميل"
-        />
-      </div>
-      <div class="chapter-content gsap-reveal">
-        <span class="chapter-num">02 / العناية والجمال</span>
-        <h2>تركيبات عليها إجماع قبل الترند.</h2>
-        <p>
-          بنركز على المنتجات اللي الناس بترجع تشتريها تاني وتالت، مش مجرد إعلان عابر يخلص بعد أسبوع.
-        </p>
-      </div>
-    </section>
-
-    <section class="chapter">
-      <div class="chapter-media">
-        <img
-          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80"
-          alt="أزياء وخامات يومية"
-        />
-      </div>
-      <div class="chapter-content gsap-reveal">
-        <span class="chapter-num">03 / الأزياء</span>
-        <h2>خامة مريحة وقصة تمشي مع يومك.</h2>
-        <p>
-          قطع أساسية سهلة التنسيق، بنختارها بناءً على وضوح المقاسات ومراجعات المشترين الفعلية.
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <section class="catalog" id="catalog">
-    <div class="catalog-head">
+  <!-- مربعات الأقسام: صورة تعبر فوراً + عبارة براند تحتها -->
+  <section class="section" id="spaces">
+    <div class="section-head">
       <div>
-        <span class="eyebrow" style="color: var(--cobalt);">THE EDIT</span>
-        <h2>ترشيحات أمازون الحالية</h2>
+        <h2>أركان البيت</h2>
+        <p>اضغط على أي مربع ينقلك مباشرة لمنتجاته</p>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+      <!-- مربع التحضير والمطبخ -->
+      <article class="tile wide bento-anim" data-target="prep">
+        <div class="tile-media">
+          <span class="tile-badge">THE PREP EDIT</span>
+          <img
+            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=85"
+            alt="أدوات تحضير ومطبخ متكاملة"
+          />
+        </div>
+        <div class="tile-caption">
+          <h3>ركن التحضير — إتقان التفاصيل اليومية</h3>
+          <span>عرض المنتجات ←</span>
+        </div>
+      </article>
+
+      <!-- مربع التنظيف -->
+      <article class="tile bento-anim" data-target="cleaning">
+        <div class="tile-media">
+          <span class="tile-badge">PURE HOME</span>
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85"
+            alt="أدوات ومواد تنظيف منزلية"
+          />
+        </div>
+        <div class="tile-caption">
+          <h3>نقاء المساحة — حلول تنظيف عملية</h3>
+          <span>عرض المنتجات ←</span>
+        </div>
+      </article>
+
+      <!-- مربع العناية والميك أب -->
+      <article class="tile bento-anim" data-target="beauty">
+        <div class="tile-media">
+          <span class="tile-badge">ATELIER CARE</span>
+          <img
+            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=85"
+            alt="مستحضرات تجميل وعناية بالبشرة"
+          />
+        </div>
+        <div class="tile-caption">
+          <h3>طقوس العناية — إشراقة بلا تكلف</h3>
+          <span>عرض المنتجات ←</span>
+        </div>
+      </article>
+
+      <!-- مربع الملابس والأزياء -->
+      <article class="tile bento-anim" data-target="fashion">
+        <div class="tile-media">
+          <span class="tile-badge">WARDROBE</span>
+          <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
+            alt="أزياء وخامات يومية أنيقة"
+          />
+        </div>
+        <div class="tile-caption">
+          <h3>خزانة اليوم — خامات تليق بحركتك</h3>
+          <span>عرض المنتجات ←</span>
+        </div>
+      </article>
+
+      <!-- مربع أساسيات البيت والتنظيم -->
+      <article class="tile bento-anim" data-target="home">
+        <div class="tile-media">
+          <span class="tile-badge">LIVING ESSENTIALS</span>
+          <img
+            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85"
+            alt="تنظيم وديكور غرفة معيشة مريحة"
+          />
+        </div>
+        <div class="tile-caption">
+          <h3>اتزان البيت — تنظيم وراحة تدوم</h3>
+          <span>عرض المنتجات ←</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- المنتجات -->
+  <section class="catalog" id="catalog">
+    <div class="section-head">
+      <div>
+        <h2>المختارات الجاهزة</h2>
+        <p>استبدل الروابط والصور بمنتجاتك الفعلية من أمازون</p>
       </div>
       <div class="filters" id="filters">
         <button class="filter-btn active" data-cat="all">الكل</button>
+        <button class="filter-btn" data-cat="prep">التحضير</button>
+        <button class="filter-btn" data-cat="cleaning">التنظيف</button>
+        <button class="filter-btn" data-cat="beauty">العناية والميك أب</button>
+        <button class="filter-btn" data-cat="fashion">الملابس</button>
         <button class="filter-btn" data-cat="home">أساسيات البيت</button>
-        <button class="filter-btn" data-cat="cleaning">منظفات</button>
-        <button class="filter-btn" data-cat="beauty">عناية وميك أب</button>
-        <button class="filter-btn" data-cat="fashion">ملابس</button>
       </div>
     </div>
 
     <div class="grid" id="grid">
+      <article class="card" data-cat="prep">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=900&q=80" alt="أداة تحضير" />
+        </div>
+        <div class="card-body">
+          <span class="tag">التحضير</span>
+          <h3 class="card-title">اسم منتج التحضير</h3>
+          <p class="card-note">يختصر وقت التجهيز اليومي وسهل الغسيل والتخزين.</p>
+          <a class="buy-link" href="AMAZON_LINK_PREP" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
+        </div>
+      </article>
+
       <article class="card" data-cat="cleaning">
         <div class="card-thumb">
           <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=900&q=80" alt="منتج تنظيف" />
         </div>
         <div class="card-body">
-          <span class="tag">منظفات</span>
-          <h3 class="card-title">اسم منتج التنظيف هنا</h3>
-          <p class="card-note">نتيجته سريعة على البقع اليومية وريحته مش مزعجة مقارنة بالبدائل.</p>
-          <a class="buy-link" href="AMAZON_AFFILIATE_LINK_1" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
+          <span class="tag">التنظيف</span>
+          <h3 class="card-title">اسم منتج التنظيف</h3>
+          <p class="card-note">نتيجة سريعة على الأسطح من غير أثر مزعج.</p>
+          <a class="buy-link" href="AMAZON_LINK_CLEANING" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
         </div>
       </article>
 
@@ -461,10 +473,10 @@
           <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="منتج عناية" />
         </div>
         <div class="card-body">
-          <span class="tag">عناية وميك أب</span>
-          <h3 class="card-title">اسم منتج العناية هنا</h3>
-          <p class="card-note">قوامه خفيف ومناسب للروتين اليومي، وتقييماته ثابتة في فئته السعرية.</p>
-          <a class="buy-link" href="AMAZON_AFFILIATE_LINK_2" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
+          <span class="tag">العناية والميك أب</span>
+          <h3 class="card-title">اسم منتج العناية</h3>
+          <p class="card-note">تركيبة مريحة للاستخدام اليومي وعليها طلب مستمر.</p>
+          <a class="buy-link" href="AMAZON_LINK_BEAUTY" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
         </div>
       </article>
 
@@ -473,10 +485,10 @@
           <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="قطعة ملابس" />
         </div>
         <div class="card-body">
-          <span class="tag">ملابس</span>
-          <h3 class="card-title">اسم قطعة الملابس هنا</h3>
-          <p class="card-note">قطن مريح للّبس الطويل، يفضل مراجعة جدول المقاسات قبل الطلب.</p>
-          <a class="buy-link" href="AMAZON_AFFILIATE_LINK_3" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
+          <span class="tag">الملابس</span>
+          <h3 class="card-title">اسم قطعة الملابس</h3>
+          <p class="card-note">خامة عملية للّبس اليومي، راجع المقاس قبل الطلب.</p>
+          <a class="buy-link" href="AMAZON_LINK_FASHION" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
         </div>
       </article>
 
@@ -486,54 +498,56 @@
         </div>
         <div class="card-body">
           <span class="tag">أساسيات البيت</span>
-          <h3 class="card-title">اسم المنظم المنزلي هنا</h3>
-          <p class="card-note">بيستغل المساحات الضيقة كويس وشكله مرتب من غير تعقيد.</p>
-          <a class="buy-link" href="AMAZON_AFFILIATE_LINK_4" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
+          <h3 class="card-title">اسم منظم البيت</h3>
+          <p class="card-note">يستغل المساحات بترتيب هادئ من غير زحمة.</p>
+          <a class="buy-link" href="AMAZON_LINK_HOME" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>
         </div>
       </article>
     </div>
   </section>
 
   <footer id="disclosure">
-    <p><strong>NOVA DAILY</strong> — مختارات يومية مبنية على الاستخدام والطلب الفعلي.</p>
-    <p>إفصاح التسويق بالعمولة: قد نحصل على عمولة من أمازون عند الشراء عبر الروابط دون أي تكلفة إضافية عليك.</p>
+    <p><strong>NOVA DAILY</strong> — مختارات يومية للبيت.</p>
+    <p>إفصاح التسويق بالعمولة: قد نحصل على عمولة من أمازون عند الشراء عبر الروابط دون أي زيادة في السعر عليك.</p>
   </footer>
 
   <script>
-    // تنعيم السكرول
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
 
-    // حركة الدخول والبارالاكس
     gsap.registerPlugin(ScrollTrigger);
-    gsap.from('.gsap-hero', { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' });
-    gsap.to('.parallax-img', {
-      yPercent: 14,
+    gsap.from('.hero-anim', { y: 24, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
+    gsap.to('.parallax-hero', {
+      yPercent: 10,
       ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
-    gsap.utils.toArray('.gsap-reveal').forEach((el) => {
-      gsap.from(el, {
-        y: 36,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true }
-      });
+    gsap.from('.bento-anim', {
+      y: 30,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '.bento-grid', start: 'top 82%', once: true }
     });
 
-    // فلترة الأقسام
     const filterButtons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cat = btn.dataset.cat;
-        cards.forEach((card) => {
-          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
-        });
+
+    function applyFilter(cat) {
+      filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
+      cards.forEach((card) => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    filterButtons.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.cat)));
+
+    document.querySelectorAll('.tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        applyFilter(tile.dataset.target);
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
       });
     });
   </script>
